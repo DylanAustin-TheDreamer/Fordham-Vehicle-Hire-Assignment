@@ -76,7 +76,7 @@ FAILED UnitTests/test_utility.py::test_check_type - AttributeError: 'str' object
 - This is because I was attempting to get the object type in the check type function, whereas now it is better to just pass the object type to the check_type function when the object has been created. Then I can just check the output in the match/switch case function.
 
 ### Whoops
-- I have just realised why I was failing my tests. I initially planned to pass the object or its type to the check_type function, but later realised I changed my mind earlier. Because what happens, is that I get the cost from the object itself as a result of a function called generate_cost that will already run the check_type function. 
+- I have just realised why I was failing my tests. I initially planned to pass the object or its type to the check_type function, but later realised I changed my mind earlier. Because what happens, is that I get the cost from the object itself as a result of a function called generate_cost that will already run the check_type CLASS METHOD. 
 - I did this to make things simpler and easier to read but I had forgotten I chose this more efficient class setup.
 
 ---
@@ -95,4 +95,26 @@ UnitTests\test_utility.py .                                                     
 (.venv) PS C:\Users\Dylan\Desktop\VSCode\FordhamVehicle> 
 ```
 ---
-# Testing
+# Testing for my assignment Troubleshoot / Testing table - Task 3 testing table
+I just ran my application to stress test certain aspects of the program. Upon entering the program, the user is asked to enter whether or not they are an existing customer. I thought I would not select yes or no, in order to see how the program responds. It simply moved on to the next question. My code may be designed to assume, that the user is not an existing customer. But what happens if the user had made a mistake in their input? - I must correct this flaw by making sure the answer from the user is explicitly a 'Yes' or 'No' answer. Then, I must retest the same test
+
+### Here is the new code for asking whether or not the user is an existing customer
+- This new solution passes the test of ID 02 in my troubleshooting table.
+![alt text](image.png)
+
+---
+# Testing for my assignment Troubleshoot / Testing table - Task 3 testing table
+
+### Aha! I just spotted a serious summary code problem.
+- Test ID 03
+
+I previously thought my summary code was solid after testing the data before. However this time I was unsure why I was getting a particular response with my code.
+
+If I say - I am existing customer, with gold membership, hiring hp, for 8 days and insurance included. I get this response:
+![alt text](image-1.png)
+
+Now however, if I say - I am existing customer, with gold membership, hiring hp, for 8 days and insurance NOT included... I get a response of just my cost without any further details as to how it was tallied up. As you can see below:
+
+![alt text](image-2.png)
+
+### The fix

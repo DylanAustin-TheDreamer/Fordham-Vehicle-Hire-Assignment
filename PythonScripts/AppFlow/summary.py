@@ -46,6 +46,8 @@ def tally_price(user, vehicle):
 
                 if apply_discount == True and apply_insurance == True and apply_membership_discount == True:
                     return f"{(total - discount)} With a 10% discount, an £18 discount for gold membership and High Performance vehicle, and added Insurance of +£15.50"
+                elif apply_discount == True and apply_insurance == False and apply_membership_discount == True:
+                    return f"{(total - discount)} With a 10% discount, an £18 discount for gold membership and High Performance vehicle"
                 elif apply_discount == True and apply_insurance == True and apply_membership_discount == False:
                     return f"{(total - discount)} With a 10% discount, and added Insurance of +£15.50"
                 elif apply_discount == True and apply_insurance == False and apply_membership_discount == False:
