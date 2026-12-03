@@ -31,4 +31,4 @@ For example:
 
 These tests were implemented using a unit testing package known as pytest.
 
-I encourage any reader to look at 'TESTING.md' in the repositories documentation folder, in order to discover my early implementations and failures.
+I encourage any reader to look at 'TESTING.md' in the repository's documentation folder, in order to discover my early implementations and failures.
