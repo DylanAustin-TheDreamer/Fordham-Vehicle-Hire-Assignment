@@ -1,4 +1,7 @@
 .venv/
 venv/
-__pychache__/
+__pycache__/
+PythonScripts/Classes/__pycache__/
+UnitTests/__pycache__/
 .pytest_cache
+PythonScripts/Utilities/__pycache__/
