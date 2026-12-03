@@ -20,10 +20,21 @@ def tally_price(user, vehicle):
                 if int(hire_days) > 7:
                     apply_discount = True
                 print("Would you like to include insurance for your hire? \n", "YES/NO \n")
-                insurance = input()
-                if insurance.lower() == "yes":
-                    apply_insurance = True
-                    total += 15.50
+                
+                has_selected_insurance = False
+                while has_selected_insurance == False:
+                    insurance = input()
+
+
+                    if insurance.lower() == "yes":
+                        has_selected_insurance = True
+                        apply_insurance = True
+                        total += 15.50
+                    elif insurance.lower() == "no":
+                        has_selected_insurance = True
+                        apply_insurance = False
+                    else:
+                        print("Please enter either YES or NO")
 
                 total += vehicle.generate_cost()
 
